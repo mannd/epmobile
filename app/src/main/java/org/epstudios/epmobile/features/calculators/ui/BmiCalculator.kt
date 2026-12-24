@@ -26,6 +26,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
+import androidx.core.widget.doOnTextChanged
 import androidx.preference.PreferenceManager
 import org.epstudios.epmobile.R
 import org.epstudios.epmobile.core.data.HeightUnit
@@ -53,11 +54,24 @@ class BmiCalculator : EpActivity(), View.OnClickListener {
         binding.calculateButtonsLayout.calculateButton.setOnClickListener(this)
         binding.calculateButtonsLayout.clearButton.setOnClickListener(this)
 
+        binding.weightUnitChipGroup.setOnCheckedStateChangeListener { group, ints ->
+            clearResults()
+        }
+        binding.heightUnitChipGroup.setOnCheckedStateChangeListener { group, ints ->
+            clearResults()
+        }
+        binding.weightEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+        binding.heightEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+
         getPrefs()
         // The setAdapters() method is no longer needed!
         // We will set the initial state of the chips instead.
         setInitialChipState()
-        clearEntries()
+        clearResults()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -77,7 +91,7 @@ class BmiCalculator : EpActivity(), View.OnClickListener {
     override fun onClick(v: View) {
         when (v.id) {
             R.id.calculate_button -> calculate()
-            R.id.clear_button -> clearEntries()
+            R.id.clear_button -> clearResults()
         }
     }
 
@@ -95,6 +109,7 @@ class BmiCalculator : EpActivity(), View.OnClickListener {
             binding.heightUnitChipGroup.check(R.id.in_chip)
         }
     }
+
 
     // We now get the selection directly from the ChipGroup
     private val weightUnitSelection: WeightUnit
@@ -156,12 +171,9 @@ class BmiCalculator : EpActivity(), View.OnClickListener {
         }
     }
 
-    private fun clearEntries() {
-//        binding.weightEditText.text = null
-//        binding.heightEditText.text = null
+    private fun clearResults() {
         binding.messageTextView.text = null
         binding.calculatedResult.text = null
-//        binding.weightEditText.requestFocus()
         resetResultTextColor()
     }
 
