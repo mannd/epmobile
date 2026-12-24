@@ -2,6 +2,7 @@ package org.epstudios.epmobile.core.ui.base
 
 import android.os.Bundle
 import android.view.View
+import androidx.core.widget.doOnTextChanged
 import androidx.preference.PreferenceManager
 import org.epstudios.epmobile.R
 import org.epstudios.epmobile.core.data.CreatinineUnit
@@ -35,6 +36,24 @@ abstract class DrugCalculator : EpActivity(), View.OnClickListener {
 
         binding.calculateButtonsLayout.calculateButton.setOnClickListener(this)
         binding.calculateButtonsLayout.clearButton.setOnClickListener(this)
+
+        binding.ageEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+        binding.weightUnitChipGroup.setOnCheckedStateChangeListener { group, ints ->
+            clearResults()
+        }
+        binding.creatinineUnitChipGroup.setOnCheckedStateChangeListener { group, ints ->
+            clearResults()
+        }
+        binding.weightEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+        binding.creatinineEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+
+
 
         this.prefs
         setInitialChipState()
@@ -200,10 +219,14 @@ abstract class DrugCalculator : EpActivity(), View.OnClickListener {
         binding.creatinineEditText.text = null
         binding.ageEditText.text = null
         binding.sexChipGroup.check(R.id.maleChip)
+        clearResults()
+        binding.ageEditText.requestFocus()
+    }
+
+    private fun clearResults () {
         binding.creatinineClearanceTextView.setText(R.string.creatinine_clearance_label)
         binding.calculatedDose.text = defaultResultLabel()
         binding.calculatedDose.setTextAppearance(R.style.TextAppearance_Calculator_Result)
-        binding.ageEditText.requestFocus()
     }
 
     protected open fun defaultResultLabel(): String? {
