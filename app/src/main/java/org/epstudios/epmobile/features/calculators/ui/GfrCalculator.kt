@@ -2,6 +2,7 @@ package org.epstudios.epmobile.features.calculators.ui
 
 import android.content.SharedPreferences
 import android.os.Bundle
+import androidx.core.widget.doOnTextChanged
 import androidx.preference.PreferenceManager
 import org.epstudios.epmobile.R
 import org.epstudios.epmobile.core.data.CreatinineUnit
@@ -28,6 +29,22 @@ class GfrCalculator : EpActivity() {
 
         binding.calculateButtonsLayout.calculateButton.setOnClickListener { calculateResult() }
         binding.calculateButtonsLayout.clearButton.setOnClickListener { clearEntries() }
+
+        binding.sexChipGroup.setOnCheckedStateChangeListener { group, ints ->
+            clearResults()
+        }
+        binding.raceChipGroup.setOnCheckedStateChangeListener { group, ints ->
+            clearResults()
+        }
+        binding.ageEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+        binding.creatinineEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+        binding.creatinineUnitChipGroup.setOnCheckedStateChangeListener { group, ints ->
+            clearResults()
+        }
 
         getPrefs()
         setInitialChipState()
@@ -87,9 +104,13 @@ class GfrCalculator : EpActivity() {
     private fun clearEntries() {
         binding.ageEditText.text = null
         binding.creatinineEditText.text = null
+        clearResults()
+        binding.ageEditText.requestFocus()
+    }
+
+    private fun clearResults() {
         binding.calculatedGfr.text = getString(R.string.gfr_result_label)
         binding.calculatedGfr.setTextAppearance(R.style.TextAppearance_Calculator_Result)
-        binding.ageEditText.requestFocus()
     }
 
 
