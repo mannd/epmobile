@@ -3,6 +3,7 @@ package org.epstudios.epmobile.features.calculators.ui
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import androidx.core.widget.doOnTextChanged
 import org.epstudios.epmobile.R
 import org.epstudios.epmobile.core.ui.base.EpActivity
 import org.epstudios.epmobile.databinding.CyclelengthBinding
@@ -22,10 +23,14 @@ class CycleLength : EpActivity() {
         binding.calculateButtonsLayout.calculateButton.setOnClickListener { calculateResult() }
         binding.calculateButtonsLayout.clearButton.setOnClickListener { clearEntries() }
 
-        binding.intervalRateChipGroup.setOnCheckedChangeListener { _, _ ->
+        binding.intervalRateChipGroup.setOnCheckedStateChangeListener { group, ints ->
             updateInputHint()
             binding.calculatedResult.setText(R.string.calculated_result_label)
         }
+        binding.inputEditText.doOnTextChanged { text, start, before, count ->
+            binding.calculatedResult.setText(R.string.calculated_result_label)
+        }
+
         // Set initial hint
         updateInputHint()
     }
