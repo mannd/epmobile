@@ -71,7 +71,7 @@ class BmiCalculator : EpActivity(), View.OnClickListener {
         // The setAdapters() method is no longer needed!
         // We will set the initial state of the chips instead.
         setInitialChipState()
-        clearResults()
+        clearEntries()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -91,7 +91,7 @@ class BmiCalculator : EpActivity(), View.OnClickListener {
     override fun onClick(v: View) {
         when (v.id) {
             R.id.calculate_button -> calculate()
-            R.id.clear_button -> clearResults()
+            R.id.clear_button -> clearEntries()
         }
     }
 
@@ -175,6 +175,13 @@ class BmiCalculator : EpActivity(), View.OnClickListener {
         binding.messageTextView.text = null
         binding.calculatedResult.text = null
         resetResultTextColor()
+    }
+
+    private fun clearEntries() {
+        binding.weightEditText.text = null
+        binding.heightEditText.text = null
+        clearResults()
+        binding.weightEditText.requestFocus()
     }
 
     private fun resetResultTextColor() {
