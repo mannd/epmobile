@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.core.widget.doOnTextChanged
 import androidx.preference.PreferenceManager
 import org.epstudios.epmobile.R
 import org.epstudios.epmobile.core.data.QtcCalculator
@@ -39,6 +40,19 @@ class Qtc : EpActivity() {
 
         binding.calculateButtonsLayout.calculateButton.setOnClickListener { calculateQtc() }
         binding.calculateButtonsLayout.clearButton.setOnClickListener { clearEntries() }
+
+        binding.qtEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+        binding.rrEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+        binding.qtcFormulaSpinner.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+        binding.intervalRateSpinner.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
 
         getPrefs()
         setAdapters()
@@ -155,10 +169,14 @@ class Qtc : EpActivity() {
     private fun clearEntries() {
         binding.rrEditText.text = null
         binding.qtEditText.text = null
+        clearResults()
+        binding.rrEditText.requestFocus()
+    }
+
+    private fun clearResults() {
         binding.calculatedQtc.text = getString(R.string.qtc_result_label)
         binding.calculatedQtc.setTextAppearance(R.style.TextAppearance_Calculator_Result)
         binding.qtcFormula.text = null
-        binding.rrEditText.requestFocus()
     }
 
     private fun getPrefs() {
