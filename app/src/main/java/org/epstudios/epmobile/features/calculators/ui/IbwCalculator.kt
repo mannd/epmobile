@@ -3,6 +3,7 @@ package org.epstudios.epmobile.features.calculators.ui
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.MenuItem
+import androidx.core.widget.doOnTextChanged
 import androidx.preference.PreferenceManager
 import org.epstudios.epmobile.R
 import org.epstudios.epmobile.core.data.HeightUnit
@@ -27,6 +28,22 @@ class IbwCalculator : EpActivity() {
 
         binding.calculateButtonsLayout.calculateButton.setOnClickListener { calculate() }
         binding.calculateButtonsLayout.clearButton.setOnClickListener { clearEntries() }
+
+        binding.sexChipGroup.setOnCheckedStateChangeListener { group, ints ->
+            clearResults()
+        }
+        binding.weightUnitChipGroup.setOnCheckedStateChangeListener { group, ints ->
+            clearResults()
+        }
+        binding.heightUnitChipGroup.setOnCheckedStateChangeListener { group, ints ->
+            clearResults()
+        }
+        binding.weightEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+        binding.heightEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
 
         getPrefs()
         setInitialChipState()
@@ -145,11 +162,15 @@ class IbwCalculator : EpActivity() {
     private fun clearEntries() {
         binding.weightEditText.text = null
         binding.heightEditText.text = null
+        clearResults()
+        binding.weightEditText.requestFocus()
+    }
+
+    private fun clearResults() {
         binding.ibwResultTextView.text = null
         binding.abwResultTextView.text = null
         resetResultTextColor()
         binding.messageTextView.text = null
-        binding.weightEditText.requestFocus()
     }
 
     companion object {
