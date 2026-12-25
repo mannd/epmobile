@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.core.widget.doOnTextChanged
 import com.google.android.material.datepicker.MaterialDatePicker
 import org.epstudios.epmobile.R
 import org.epstudios.epmobile.core.ui.base.EpActivity
@@ -43,6 +44,13 @@ class DateCalculator : EpActivity() {
             days?.let {
                 binding.numberOfDaysEditText.setText(it)
             }
+        }
+
+        binding.numberOfDaysEditText.doOnTextChanged { text, start, before, count ->
+            clearResults()
+        }
+        binding.reverseTimeCheckBox.setOnCheckedChangeListener { button, bool ->
+            clearResults()
         }
     }
 
@@ -84,12 +92,16 @@ class DateCalculator : EpActivity() {
 
     private fun clearEntries() {
         binding.numberOfDaysEditText.text = null
-        binding.calculatedDate.text = getString(R.string.date_result_label)
         binding.dayRadioGroup.check(R.id.ninetyRadio)
         binding.numberOfDaysEditText.setText(getString(R.string.dc_default_number_of_days))
-        binding.calculatedDate.setTextAppearance(R.style.TextAppearance_Calculator_Result)
         selectedDate = Calendar.getInstance()
+        clearResults()
         updateDateButtonText()
+    }
+
+    private fun clearResults() {
+        binding.calculatedDate.text = getString(R.string.date_result_label)
+        binding.calculatedDate.setTextAppearance(R.style.TextAppearance_Calculator_Result)
     }
 
     override fun hideInstructionsMenuItem(): Boolean {
@@ -120,6 +132,7 @@ class DateCalculator : EpActivity() {
     private fun updateDateButtonText() {
         val dateText = DateFormat.getDateInstance(DateFormat.MEDIUM).format(selectedDate.time)
         binding.indexDateButton.text = dateText
+        clearResults()
     }
 
     private fun calendarFromUtc(utcMillis: Long): Calendar {
